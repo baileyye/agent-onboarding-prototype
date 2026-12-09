@@ -4886,9 +4886,19 @@ return Component;
         li.classList.toggle('pp-off', off);
         if (!off) left++;
       });
-      if (ul.parentNode) ul.parentNode.classList.toggle('pp-off', left === 0);
+      var box = ul.parentNode; if (!box) return;
+      box.classList.toggle('pp-off', left === 0);
+      // prototype-only (canvas DP-3b): all 5 done -> one advanced pick, Budget Scheduler
+      var rec = box.nextElementSibling && box.nextElementSibling.hasAttribute('data-pp-rec') ? box.nextElementSibling : null;
+      if (left === 0 && !rec && !P.S.recOff) {
+        var t = document.createElement('div'); t.innerHTML = REC_ALL_DONE; rec = t.firstChild; rec.setAttribute('data-pp-rec', '');
+        box.parentNode.insertBefore(rec, box.nextSibling);
+        var bs = rec.querySelectorAll('button');
+        bs[bs.length - 1].addEventListener('click', function () { P.S.recOff = true; rec.remove(); });
+      } else if (left > 0 && rec) rec.remove();
     });
   }
+  var REC_ALL_DONE = "<div aria-label=\"All 5 set up, try next\" style=\"display: flex; flex-direction: column; gap: 6px\"><div style=\"font-size: 12px; font-weight: 600; line-height: 18px; color: #45464F\">All 5 Set Up · Try Next</div><div style=\"display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #DEDFE3; border-radius: 8px; background: #FFFFFF\"><div style=\"display: flex; align-items: center; gap: 10px\"><span aria-hidden=\"true\" style=\"flex: none; width: 22px; height: 22px; border-radius: 6px; background: #F2F3F6; color: #66666C; display: inline-flex; align-items: center; justify-content: center\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13\" r=\"8\"></circle><path d=\"M12 9v4l2.5 2\"></path><path d=\"M9 2h6\"></path></svg></span><span style=\"flex: 1; min-width: 0; font-size: 13px; font-weight: 600; line-height: 20px; color: #1E203A\">Budget Scheduler</span><span style=\"flex: none; display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: #EEF4FF; color: #1D4ED8; font-size: 11px; font-weight: 600; white-space: nowrap\">Advanced</span></div><p style=\"margin: 0; font-size: 12px; line-height: 18px; color: #45464F\">Dayparting sets your bids by hour, which mostly moves impressions. Budget Scheduler sets a budget cap by hour: when that hour’s budget is spent, ads stop until the next slot. Use both to control each hour of the day.</p><div role=\"table\" aria-label=\"Dayparting vs Budget Scheduler\" style=\"display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 8px 10px; border-radius: 6px; background: #F7F8FA; font-size: 12px; line-height: 18px\"><span role=\"cell\" style=\"color: #66666C\">Dayparting</span><span role=\"cell\" style=\"color: #1E203A\">Bid by hour · moves impressions</span><span role=\"cell\" style=\"color: #66666C\">Budget Scheduler</span><span role=\"cell\" style=\"color: #1E203A\">Budget cap by hour · stops spend</span></div><div style=\"display: flex; gap: 8px\"><button type=\"button\" class=\"btn btn-p\" style=\"height: 32px; font-size: 13px\">Set Up Budget Scheduler</button><button type=\"button\" style=\"display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 14px; box-sizing: border-box; margin: 0; border-radius: 6px; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap; border: 1px solid #DCDFE6; background: #FFFFFF; color: #45464F; cursor: pointer\">Not Now</button></div></div></div>";
   P.known = new WeakSet();
   P.afterSwitch = function () {
     setTimeout(hideDone, 0);
