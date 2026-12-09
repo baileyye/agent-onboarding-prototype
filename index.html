@@ -1676,7 +1676,7 @@ class Component extends DCLogic {
     var mkTodo = function (labels, curIdx, doneN) { return labels.map(function (l, i) { var d = i < doneN, c = i === curIdx; return { label: l, done: d, cur: c, todo: !d && !c, bg: c ? '#EAF1FB' : 'transparent', color: d ? '#66666C' : '#1E203A', weight: c ? '600' : '400' }; }); };
     var todoOpen = !!st.todoOpen;
     var todo = { sub: 'Budget Manager · Amazon', count: '0/3', current: 'Basic Setting', allDone: false, notAllDone: true, items: mkTodo(['Basic Setting', 'Budget Setting', 'Automation Setting'], 0, 0) };
-    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'tags' : '');
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'profile' : '');
     var surfOn = !st.noSurf;
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px';
     var ON = '1.5px solid #005BFF', OFF = '1px solid #EDEEF1';
@@ -3051,7 +3051,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Automation Rules · Amazon", count: "1/3", current: "Basic Information", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "apply";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'level' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px';
     var fo = {}, hl = {};
     ["name", "tz", "mode", "date", "excl", "email", "apply", "level", "ttype", "paused"].forEach(function (k) {
@@ -3165,7 +3165,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Automation Rules · Amazon", count: "2/3", current: "Automation Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "rule1";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'rule1' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px';
     var fo = {}, hl = {};
     ["rule1", "rule2", "rule3"].forEach(function (k) {
@@ -3335,7 +3335,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Automation Rules · Amazon", count: "2/3", current: "Automation Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "rule1";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'rule1' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px';
     var fo = {}, hl = {};
     ["rule1", "rule2", "rule3"].forEach(function (k) {
@@ -3655,7 +3655,7 @@ class Component extends DCLogic {
     var dg = null; G.forEach(function (g) { if (g.k === st.dlg) dg = g; });
     v.dlgOpen = !!dg; v.dlgClose = function () { self.setState({ dlg: '' }); };
     if (dg) { var DL = dg.kw.filter(function (w) { return !(out && isFlag(w)); }); var pend = !hqDone && dg.kw.some(isFlag); var fw = ''; dg.kw.forEach(function (w) { if (isFlag(w)) fw = w; });
-      v.dlg = { name: dg.name, cat: dg.cat, dev: DEVL, brand: dg.brand, n: DL.length, pending: pend, flag: fw, kw: DL.map(function (w) { return { name: w, review: pend && isFlag(w) }; }) };
+      v.dlg = { name: dg.name, cat: dg.cat, dev: DEVL, brand: dg.brand, n: DL.length, pending: pend, flag: fw, kw: (pend ? DL.filter(isFlag).concat(DL.filter(function (w) { return !isFlag(w); })) : DL).map(function (w) { return { name: w, review: pend && isFlag(w) }; }) };
     } else { v.dlg = { name: '', cat: '', dev: '', brand: '', n: 0, pending: false, flag: '', kw: [] }; }
     v.actRing = '';
     v.hl = v.hl || {};
@@ -3790,7 +3790,7 @@ class Component extends DCLogic {
     var dg = null; G.forEach(function (g) { if (g.k === st.dlg) dg = g; });
     v.dlgOpen = !!dg; v.dlgClose = function () { self.setState({ dlg: '' }); };
     if (dg) { var DL = dg.kw.filter(function (w) { return !(out && isFlag(w)); }); var pend = !hqDone && dg.kw.some(isFlag); var fw = ''; dg.kw.forEach(function (w) { if (isFlag(w)) fw = w; });
-      v.dlg = { name: dg.name, cat: dg.cat, dev: DEVL, brand: dg.brand, n: DL.length, pending: pend, flag: fw, kw: DL.map(function (w) { return { name: w, review: pend && isFlag(w) }; }) };
+      v.dlg = { name: dg.name, cat: dg.cat, dev: DEVL, brand: dg.brand, n: DL.length, pending: pend, flag: fw, kw: (pend ? DL.filter(isFlag).concat(DL.filter(function (w) { return !isFlag(w); })) : DL).map(function (w) { return { name: w, review: pend && isFlag(w) }; }) };
     } else { v.dlg = { name: '', cat: '', dev: '', brand: '', n: 0, pending: false, flag: '', kw: [] }; }
     v.actRing = '';
     v.hl = v.hl || {};
@@ -3871,7 +3871,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Share of Voice · Amazon", count: "1/1", current: "Add Monitor Keyword", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "kw";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'kw' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px; animation: ppLitFade 3.8s ease-out forwards';
     var fo = {}, hl = {};
     ["brand", "device", "kw", "daypart", "cat", "market"].forEach(function (k) {
@@ -3993,7 +3993,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Dayparting · Amazon", count: "0/2", current: "Dayparting Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'type' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px; animation: ppLitFade 3.8s ease-out forwards';
     var fo = {}, hl = {};
     ["name", "tz", "date", "excl", "stp", "type", "strat", "range", "limits"].forEach(function (k) {
@@ -4102,7 +4102,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Dayparting · Amazon", count: "0/2", current: "Dayparting Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'type' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px; animation: ppLitFade 3.8s ease-out forwards';
     var fo = {}, hl = {};
     ["name", "tz", "date", "excl", "stp", "type", "strat", "range", "limits"].forEach(function (k) {
@@ -4225,7 +4225,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Dayparting · Amazon", count: "0/2", current: "Dayparting Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'type' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px; animation: ppLitFade 3.8s ease-out forwards';
     var fo = {}, hl = {};
     ["name", "tz", "date", "excl", "stp", "type", "strat", "range", "limits"].forEach(function (k) {
@@ -4349,7 +4349,7 @@ class Component extends DCLogic {
     var todoOpen = !!st.todoOpen;
     var todo = { sub: "Dayparting · Amazon", count: "1/2", current: "Apply Setting", allDone: ALL, notAllDone: !ALL, items: items, go: function () { self.jumpTo(ALL ? LABELS.length : CUR + 1); } };
     var f = st.flash || 0;
-    var sel = st.sel !== undefined ? st.sel : "";
+    var sel = st.sel !== undefined ? st.sel : (st.ppReady ? 'tags' : '');
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px; animation: ppLitFade 3.8s ease-out forwards';
     var fo = {}, hl = {};
     ["tags", "camp", "other"].forEach(function (k) {
