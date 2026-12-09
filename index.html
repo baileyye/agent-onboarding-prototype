@@ -1551,7 +1551,7 @@ class Component extends DCLogic {
     var CH = [];
     v.ch = {};
     CH.forEach(function (q, i) { v.ch['c' + (i + 1)] = function () { self.sayChip(q, R[q] || ''); }; });
-    if (v.fuQs) v.fuQs.forEach(function (fq) { fq.pick = function () { self.sayChip(fq.q, R[fq.q] || ''); }; });
+    if (v.fuQs) v.fuQs.forEach(function (fq) { fq.pick = fq.q === 'Change level to SubTag' ? function () { var a = self._scroll && self._scroll.querySelector('a[href="bm-s2b-subtag.dc.html"]'); if (a) a.click(); } : function () { self.sayChip(fq.q, R[fq.q] || ''); }; });
     return v;
   }
   componentDidUpdate(pp, ps) {
@@ -1573,7 +1573,7 @@ class Component extends DCLogic {
     var TG = [{ k: 'L', name: 'Laundry', n: 80, st: 'noL', on: !st.noL }, { k: 'D', name: 'Dish Care', n: 13, st: 'noD', on: !st.noD }, { k: 'S', name: 'Surface Cleaner', n: 6, st: 'noSurf', on: surfOn }];
     var LIT = 'color: #0253B6; background: #EAF1FB; border-radius: 4px; padding: 0 6px; margin: 0 -6px';
     var ON = '1.5px solid #005BFF', OFF = '1px solid #EDEEF1';
-    var FU = { none: ['Basic Setting', ['Why these settings?', 'When would I budget by Profile instead?', 'What happens when I press Next?']], profile: ['Profile', ['Change level to Profile', 'Change to another profile']], level: ['Level', ['When would I budget by Profile instead?', 'What are SubTags?']], tags: ['Tag', ['Why these three tags?', 'What about campaigns without a tag?', 'Can I add a tag later?']] };
+    var FU = { none: ['Basic Setting', ['Why these settings?', 'When would I budget by Profile instead?', 'What happens when I press Next?']], profile: ['Profile', ['Change level to SubTag', 'Change to another profile']], level: ['Level', ['When would I budget by Profile instead?', 'What are SubTags?']], tags: ['Tag', ['Why these three tags?', 'What about campaigns without a tag?', 'Can I add a tag later?']] };
     var fu = FU[sel] || FU.none;
     var v = {
       scrollRef: function (el) { self._scroll = el; },
