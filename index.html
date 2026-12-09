@@ -3253,7 +3253,7 @@ class Component extends DCLogic {
     // While a rule's Edit Rule dialog is open, its card in the chat breaks down by automation: value, why, and quick adjustments
     var DET = {
       rule1: [['Spend > $40, no sales → bid −80%', 'Over $40 with no orders in a week; the last 2 days are left out because orders may still be coming in.', [['Cut less: −60%', 'Cutting 60% keeps a bit more traffic on these keywords but saves less. Change Decrease Bid to 60% in Automation1 on the left.'], ['Wait longer: > $60', 'Waiting until $60 gives keywords more room to sell first, at the cost of more spend. Change the first requirement to $60 in Automation1.']]],
-              ['Spend $20–40, no sales → bid −40%', 'A smaller cut for keywords that may still convert, judged on the same week.', [['Cut more: −50%', 'A 50% cut saves more on these keywords but they get fewer clicks to prove themselves. Change Decrease Bid to 50% in Automation2.'], ['Remove this tier', 'Then only keywords over $40 get cut. Use the trash icon on Automation2 on the left.']]]],
+              ['Spend $20–40, no sales → bid −40%', 'A smaller cut for keywords that may still convert, judged on the same week.', [['Start higher: $30–40', 'Only keywords that spent $30–40 get the smaller cut, so fewer keywords are touched. Change the lower requirement to $30 in Automation2.'], ['Cut more: −50%', 'A 50% cut saves more on these keywords but they get fewer clicks to prove themselves. Change Decrease Bid to 50% in Automation2.'], ['Remove this tier', 'Then only keywords over $40 get cut. Use the trash icon on Automation2 on the left.']]]],
       rule2: [['ACOS > 150% of target → bid −20%', 'Far over target, so it gets the biggest cut; 3 days matches how often the rule runs.', [['Cut more: −30%', 'Brings far-over keywords back faster, with less traffic in between. Change Decrease Bid to 30% in Automation1.']]],
               ['ACOS 100–150% of target → bid −10%', 'Slightly over target, so a gentle cut.', [['Leave these alone', 'Then only keywords far over target get cut. Delete Automation2 on the left.']]],
               ['ACOS 50–100% of target → bid +10%, cap $3', 'Under target, so there’s room to win more traffic.', [['Raise less: +5%', 'Grows traffic more slowly and keeps ACOS steadier. Change Increase Bid to 5% in Automation3.']]],
@@ -3280,7 +3280,7 @@ class Component extends DCLogic {
       if (i === 0 && hitl === 'tag') d.val = 'Spend > $40 ($60 for Laundry), no sales → bid −80%';
       if (i === 0 && hitl === 'raise') d.val = 'Spend > $60, no sales → bid −80%';
     });
-    v.ed.fu = []; v.ed.detail.forEach(function (d) { d.adj.forEach(function (a) { v.ed.fu.push(a); }); });   // adjust ideas live in the follow-up chips
+    v.ed.fu = ((v.ed.detail[AI] || v.ed.detail[0] || {}).adj || []).slice(0, 3);   // follow-up chips show the selected automation’s adjustments only
     v.ed.wrap = {}; v.ed.nrv = {};
     ['rule1', 'rule2', 'rule3'].forEach(function (k) { var on = edK === k; v.ed.wrap[k] = on ? 'border: 1px solid #EDEEF1; background: #FFFFFF' : ''; v.ed.nrv[k] = !on; if (on && v.f && v.f[k]) v.f[k].ring = '1px solid transparent'; });
     // Done steps: the check pill opens a read-only copy of the step card
@@ -3423,7 +3423,7 @@ class Component extends DCLogic {
     // While a rule's Edit Rule dialog is open, its card in the chat breaks down by automation: value, why, and quick adjustments
     var DET = {
       rule1: [['Spend > $40, no sales → bid −80%', 'Over $40 with no orders in a week; the last 2 days are left out because orders may still be coming in.', [['Cut less: −60%', 'Cutting 60% keeps a bit more traffic on these keywords but saves less. Change Decrease Bid to 60% in Automation1 on the left.'], ['Wait longer: > $60', 'Waiting until $60 gives keywords more room to sell first, at the cost of more spend. Change the first requirement to $60 in Automation1.']]],
-              ['Spend $20–40, no sales → bid −40%', 'A smaller cut for keywords that may still convert, judged on the same week.', [['Cut more: −50%', 'A 50% cut saves more on these keywords but they get fewer clicks to prove themselves. Change Decrease Bid to 50% in Automation2.'], ['Remove this tier', 'Then only keywords over $40 get cut. Use the trash icon on Automation2 on the left.']]]],
+              ['Spend $20–40, no sales → bid −40%', 'A smaller cut for keywords that may still convert, judged on the same week.', [['Start higher: $30–40', 'Only keywords that spent $30–40 get the smaller cut, so fewer keywords are touched. Change the lower requirement to $30 in Automation2.'], ['Cut more: −50%', 'A 50% cut saves more on these keywords but they get fewer clicks to prove themselves. Change Decrease Bid to 50% in Automation2.'], ['Remove this tier', 'Then only keywords over $40 get cut. Use the trash icon on Automation2 on the left.']]]],
       rule2: [['ACOS > 150% of target → bid −20%', 'Far over target, so it gets the biggest cut; 3 days matches how often the rule runs.', [['Cut more: −30%', 'Brings far-over keywords back faster, with less traffic in between. Change Decrease Bid to 30% in Automation1.']]],
               ['ACOS 100–150% of target → bid −10%', 'Slightly over target, so a gentle cut.', [['Leave these alone', 'Then only keywords far over target get cut. Delete Automation2 on the left.']]],
               ['ACOS 50–100% of target → bid +10%, cap $3', 'Under target, so there’s room to win more traffic.', [['Raise less: +5%', 'Grows traffic more slowly and keeps ACOS steadier. Change Increase Bid to 5% in Automation3.']]],
@@ -3450,7 +3450,7 @@ class Component extends DCLogic {
       if (i === 0 && hitl === 'tag') d.val = 'Spend > $40 ($60 for Laundry), no sales → bid −80%';
       if (i === 0 && hitl === 'raise') d.val = 'Spend > $60, no sales → bid −80%';
     });
-    v.ed.fu = []; v.ed.detail.forEach(function (d) { d.adj.forEach(function (a) { v.ed.fu.push(a); }); });   // adjust ideas live in the follow-up chips
+    v.ed.fu = ((v.ed.detail[AI] || v.ed.detail[0] || {}).adj || []).slice(0, 3);   // follow-up chips show the selected automation’s adjustments only
     v.ed.wrap = {}; v.ed.nrv = {};
     ['rule1', 'rule2', 'rule3'].forEach(function (k) { var on = edK === k; v.ed.wrap[k] = on ? 'border: 1px solid #EDEEF1; background: #FFFFFF' : ''; v.ed.nrv[k] = !on; if (on && v.f && v.f[k]) v.f[k].ring = '1px solid transparent'; });
     // Done steps: the check pill opens a read-only copy of the step card
