@@ -259,6 +259,8 @@ body { margin: 0; background: var(--pp-backdrop); overflow: hidden; }
 /* prototype-only (user asked): no field highlight while the agent is still thinking */
 [data-pp-gate] main span[style*="#D6E4F8"], [data-pp-gate] main span[style*="rgb(214, 228, 248)"] { background: transparent !important; color: inherit !important; font-weight: inherit !important; }
 [data-pp-gate] main [style*="rgba(2, 83, 182, 0.5)"] { border-color: #E1E4E9 !important; box-shadow: none !important; }
+/* prototype-only (user: the option's subtitle wrapped to 2 lines after a click): no busy spinner inside question options */
+.hq-opt[data-busy]::after { content: none !important; display: none !important; }
 </style>
 <div id="pp-viewport"><div id="pp-frame"></div></div>
 <div id="pp-note" aria-live="polite"></div>
