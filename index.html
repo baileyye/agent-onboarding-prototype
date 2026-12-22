@@ -254,6 +254,11 @@ body { margin: 0; background: var(--pp-backdrop); overflow: hidden; }
 
 /* prototype-only (user asked): the newest step's thumbs stay hidden while the chat reply is loading */
 [data-pp-cbusy] [role="group"][aria-label^="Rate"]:not(:has(~ [role="group"][aria-label^="Rate"])), [data-rv="hide"] ~ [role="group"][aria-label^="Rate"], [data-rv="typing"] ~ [role="group"][aria-label^="Rate"], [data-rv="grow"] ~ [role="group"][aria-label^="Rate"] { visibility: hidden !important; }
+/* prototype-only (user asked): the question card waits until Thinking and the reply have finished */
+[data-pp-gate] aside section[aria-labelledby^="hq"], [data-pp-gate] aside section[aria-labelledby="pqQ"] { visibility: hidden !important; }
+/* prototype-only (user asked): no field highlight while the agent is still thinking */
+[data-pp-gate] main span[style*="#D6E4F8"], [data-pp-gate] main span[style*="rgb(214, 228, 248)"] { background: transparent !important; color: inherit !important; font-weight: inherit !important; }
+[data-pp-gate] main [style*="rgba(2, 83, 182, 0.5)"] { border-color: #E1E4E9 !important; box-shadow: none !important; }
 </style>
 <div id="pp-viewport"><div id="pp-frame"></div></div>
 <div id="pp-note" aria-live="polite"></div>
@@ -5115,6 +5120,7 @@ return Component;
     lastSel = null;
     setTimeout(fixCharts, 0);
     if (P.frame) P.frame.removeAttribute('data-pp-hold');
+    P.gateHold = false; P.mainSig = null; setTimeout(function () { P.mainSig = mainSig(); }, 0);
     var S = P.S, run = ++S.run, snap = S.snap, frame = P.frame;
     S.snap = null;
     if (S.fade && P.k > 0) {
@@ -5194,6 +5200,7 @@ return Component;
     changed.forEach(function (el) { el.setAttribute('data-rvl', 'pending'); });
     var chips = chipsRow();
     if (chips && (!sameTask || norm(chips.textContent) !== snap.chips)) chips.setAttribute('data-rvc', 'hide'); else chips = null;
+    gateOn();
     sequence(run, fresh, changed, chips, skipTyping).then(function () { chatReady(run); runPendingSay(run); });
   };
   // the chat has played in: screens that wait on it (ppReady) may now light their first field
@@ -5218,7 +5225,21 @@ return Component;
     inst.setState(up);
   }
 
+  // prototype-only (user asked): the question card, prefilled values and highlights wait until Thinking has finished
+  var gateN = 0;
+  function gateOn() { gateN++; if (P.frame) P.frame.setAttribute('data-pp-gate', ''); }
+  function gateOff() {
+    gateN = Math.max(0, gateN - 1);
+    if (gateN || !P.frame || !P.frame.hasAttribute('data-pp-gate')) return;
+    P.frame.removeAttribute('data-pp-gate');
+    if (P.gateHold) { P.gateHold = false; releaseForm(); }
+    Array.prototype.forEach.call(P.frame.querySelectorAll(GATED), function (el) { el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: dur(320), easing: 'ease-out' }); });
+  }
+  var GATED = 'aside section[aria-labelledby^="hq"], aside section[aria-labelledby="pqQ"]';
   async function sequence(run, fresh, changed, chips, skipTyping, chatty) {
+    try { return await sequence0(run, fresh, changed, chips, skipTyping, chatty); } finally { gateOff(); }
+  }
+  async function sequence0(run, fresh, changed, chips, skipTyping, chatty) {
     var m = msgsEl();
     var stop = follow(m, run);
     var leftDone = !changed.length;
@@ -5331,7 +5352,14 @@ return Component;
     msgTrack.stage = stage;
   }
 
+  // what the left form shows (values, picks, highlights): lets a chat answer that changed it wait for Thinking
+  function mainSig() {
+    var f = P.frame, mn = f && f.querySelector('main'); if (!mn) return '';
+    var on = Array.prototype.map.call(mn.querySelectorAll('input:checked'), function (i) { return i.name + '=' + i.value; }).join(',');
+    return norm(mn.textContent) + '|' + on;
+  }
   P.afterUpdate = function (inst) {
+    var prevSig = P.mainSig; P.mainSig = mainSig();
     trackMsg();
     setTimeout(hideDone, 0);
     setTimeout(fixCharts, 0);
@@ -5358,6 +5386,8 @@ return Component;
     if (P.k === 0) return;
     fresh.forEach(function (b) { if (!b.el.hasAttribute('data-pp-busy')) b.el.setAttribute('data-rv', 'hide'); });
     var run = S.run;
+    if (prevSig != null && prevSig !== P.mainSig && fresh.some(function (b) { return !b.user; })) { holdForm(); P.gateHold = true; }
+    gateOn();
     P.queue = (P.queue || Promise.resolve()).then(function () {
       if (!alive(run)) return;
       return sequence(run, fresh.filter(function (b) { return b.el.isConnected; }), [], null, false, true);
