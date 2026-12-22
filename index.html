@@ -4984,6 +4984,8 @@ return Component;
       var t = norm(el.textContent);
       if (!t) continue;
       var user = el.style.alignSelf === 'flex-end';
+      // prototype-only (user: the screen jumped after picking an answer): the question + your answer recap shows at once, like your own bubble
+      if (!user && el.children.length === 2 && /\?$/.test(norm(el.firstElementChild.textContent)) && /border/.test(el.getAttribute('style') || '')) user = true;
       var divider = el.children.length === 2 && el.firstElementChild.tagName === 'SPAN' && el.firstElementChild.getAttribute('aria-hidden') === 'true';
       var think = el.tagName === 'BUTTON' && /^Thinking completed/.test(t);
       out.push({ el: el, sig: (user ? 'U:' : 'A:') + t, lead: t.slice(0, 48), user: user, divider: divider, think: think });
