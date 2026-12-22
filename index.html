@@ -5771,7 +5771,10 @@ return Component;
     return Array.prototype.slice.call(f.querySelectorAll('main [data-field]'));
   }
   function holdForm() {
-    var roots = formRoots(); if (!roots.length) return;
+    // prototype-only (user: CT-1b filled in before loading finished): text the agent wrote into a box waits too
+    var tas = Array.prototype.filter.call(P.frame.querySelectorAll('main textarea, [role="dialog"] textarea'), function (t) { return !!t.value; });
+    tas.forEach(function (t) { t.setAttribute('data-pp-v', ''); });
+    var roots = formRoots(); if (!roots.length) { if (tas.length) P.frame.setAttribute('data-pp-hold', ''); return; }
     roots.forEach(function (r) {
       // value boxes: bordered input-looking fields with text in them
       Array.prototype.forEach.call(r.querySelectorAll('label, div, span'), function (el) {
